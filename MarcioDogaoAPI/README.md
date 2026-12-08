@@ -14,7 +14,11 @@ sqlcmd -S localhost -E -C -f 65001 -i database/001_ajustes_para_api.sql
 sqlcmd -S localhost -E -C -f 65001 -i database/002_pagamento_unico_por_pedido.sql
 ```
 
-O que eles mudam: dinheiro passa a ter centavos (`DECIMAL(10,2)`), `Senha` cabe o hash BCrypt, `Email` é único, `Preco` ganha `CodCar` (preço por produto), `Pagamento` ganha `Valor_Pago` e `CodCaix`, e um pedido não pode ser pago duas vezes.
+```bash
+sqlcmd -S localhost -E -C -f 65001 -i database/003_mesas_e_status_da_comanda.sql
+```
+
+O que eles mudam: dinheiro passa a ter centavos (`DECIMAL(10,2)`), `Senha` cabe o hash BCrypt, `Email` é único, `Preco` ganha `CodCar` (preço por produto), `Pagamento` ganha `Valor_Pago` e `CodCaix`, um pedido não pode ser pago duas vezes, e o `003` acerta a tabela `Mesa` e a coluna `Comanda.Status` (número de mesa e de comanda em `VARCHAR(2)`, `Status` obrigatória). O `003` pode ser rodado mais de uma vez.
 
 ## 2. Ligar o TCP/IP no SQL Server (obrigatório para Java)
 
